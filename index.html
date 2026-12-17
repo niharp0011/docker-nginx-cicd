@@ -1,15 +1,788 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>CI/CD Practical</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nihar Patel | Full-Stack Web Developer &amp; Cloud / DevOps Engineer</title>
+  <meta name="description" content="Portfolio of Nihar Patel — Full-Stack Web Developer and Cloud &amp; DevOps Engineer based in Ahmedabad, Gujarat.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-alt: #16223b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-secondary: #818cf8;
+      --success: #34d399;
+      --shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.65);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-secondary: #4f46e5;
+      --success: #059669;
+      --shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light header {
+      background: rgba(248, 250, 252, 0.88);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .hero {
+      padding: 4.75rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent-secondary));
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.26));
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .profile-meta {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .meta-label {
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #ffffff;
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tech-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .contact-panel {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+      max-width: 54ch;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.25rem;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">NP</span>
+        <span>Nihar Patel</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light Mode</button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Tech Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-<body style="text-align:center;margin-top:100px;">
-<h1>Welcome to GitHub Actions CI/CD Pipeline</h1>
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Ahmedabad, Gujarat &bull; Open to Full-Stack &amp; DevOps Roles</span>
+        </div>
+        <h1>Building resilient apps &amp; <span class="gradient-text">automated cloud pipelines.</span></h1>
+        <p class="hero-subtitle">Full-Stack Web Developer &amp; Cloud / DevOps Engineer</p>
+        <p class="hero-desc">
+          I design and ship production-ready web platforms with React, Next.js, TypeScript, and Node.js,
+          backed by containerized infrastructure, CI/CD automation, Kubernetes orchestration, and AWS deployments.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="mailto:patelnihar413@gmail.com">Get in Touch</a>
+          <button class="btn btn-secondary" id="copyEmailBtn" type="button">Copy Email</button>
+          <a class="btn btn-secondary" href="#projects">Explore Work</a>
+        </div>
+      </div>
 
-<h2>Docker + Docker Hub + AWS EC2</h2>
+      <aside class="profile-card" aria-label="Developer summary">
+        <div class="profile-header">
+          <div class="avatar" aria-hidden="true">NP</div>
+          <div>
+            <h3>Nihar Patel</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">Full-Stack &amp; DevOps Engineer</p>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div class="meta-row">
+            <span class="meta-label">Location</span>
+            <span class="meta-value">Ahmedabad, Gujarat</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Email</span>
+            <span class="meta-value"><a href="mailto:patelnihar413@gmail.com">patelnihar413@gmail.com</a></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Core Focus</span>
+            <span class="meta-value">Full-Stack, Containers, AWS CI/CD</span>
+          </div>
+        </div>
+      </aside>
+    </section>
 
-<p>Successfully Deployed!</p>
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">What I Do</p>
+          <h2>End-to-End Product &amp; Infrastructure Delivery</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Full-Stack Web Development</h3>
+          <p>
+            Architecting responsive user interfaces with React, Next.js, and TypeScript alongside reliable
+            RESTful and API-driven Node.js services.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Containers &amp; Orchestration</h3>
+          <p>
+            Packaging multi-service applications with clean Dockerfiles, multi-container Compose stacks,
+            and scalable Kubernetes workloads.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Cloud &amp; CI/CD Automation</h3>
+          <p>
+            Automating build, image registry push, and zero-downtime deployment workflows across AWS EC2,
+            GitHub Actions, Jenkins, Nginx, and Apache2.
+          </p>
+        </article>
+      </div>
+    </section>
 
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Capabilities</p>
+          <h2>Core Technology Stack</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter technologies">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" type="button" data-filter="devops">Cloud &amp; DevOps</button>
+        </div>
+      </div>
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-card" data-category="fullstack">
+          <span class="skill-name">React</span>
+          <span class="skill-tag">Frontend UI</span>
+        </div>
+        <div class="skill-card" data-category="fullstack">
+          <span class="skill-name">Next.js</span>
+          <span class="skill-tag">Full-Stack React</span>
+        </div>
+        <div class="skill-card" data-category="fullstack">
+          <span class="skill-name">TypeScript</span>
+          <span class="skill-tag">Type-Safe JS</span>
+        </div>
+        <div class="skill-card" data-category="fullstack">
+          <span class="skill-name">Node.js</span>
+          <span class="skill-tag">Backend Runtime</span>
+        </div>
+        <div class="skill-card" data-category="devops">
+          <span class="skill-name">Docker</span>
+          <span class="skill-tag">Containerization</span>
+        </div>
+        <div class="skill-card" data-category="devops">
+          <span class="skill-name">Kubernetes</span>
+          <span class="skill-tag">Orchestration</span>
+        </div>
+        <div class="skill-card" data-category="devops">
+          <span class="skill-name">AWS</span>
+          <span class="skill-tag">Cloud Infrastructure</span>
+        </div>
+        <div class="skill-card" data-category="devops">
+          <span class="skill-name">CI/CD Pipelines</span>
+          <span class="skill-tag">GitHub Actions &amp; Jenkins</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Selected Work</p>
+          <h2>DevOps &amp; Full-Stack Highlights</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Containerized Full-Stack Pipeline</h3>
+          <p>
+            Automated React + Node.js + MongoDB delivery behind an Nginx reverse proxy using multi-stage
+            Docker builds and GitHub Actions deployments to AWS EC2.
+          </p>
+          <div class="tech-list">
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">Node.js</span>
+            <span class="tech-chip">Docker</span>
+            <span class="tech-chip">AWS EC2</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>GitHub Actions &amp; Docker Hub CD</h3>
+          <p>
+            Commit-triggered CI/CD pipelines building SHA-tagged Apache2 and Nginx images, publishing to
+            Docker Hub, and rolling containers seamlessly on cloud servers.
+          </p>
+          <div class="tech-list">
+            <span class="tech-chip">GitHub Actions</span>
+            <span class="tech-chip">Apache2</span>
+            <span class="tech-chip">Nginx</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Jenkins &amp; Kubernetes Delivery</h3>
+          <p>
+            Webhook-driven Jenkins pipelines and Kubernetes-ready container setups with repeatable
+            server provisioning and automated health verification.
+          </p>
+          <div class="tech-list">
+            <span class="tech-chip">Jenkins</span>
+            <span class="tech-chip">Kubernetes</span>
+            <span class="tech-chip">TypeScript</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-panel">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2>Let&apos;s build something reliable together</h2>
+          <p>
+            Based in Ahmedabad, Gujarat. Reach out for full-stack web engineering, cloud architecture,
+            or CI/CD automation collaborations.
+          </p>
+        </div>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="mailto:patelnihar413@gmail.com">patelnihar413@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>&copy; <span id="year">2026</span> Nihar Patel. All rights reserved.</span>
+    <span>Ahmedabad, Gujarat &bull; Full-Stack Web Developer &amp; Cloud / DevOps Engineer</span>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const navToggle = document.getElementById("navToggle");
+      const navLinks = document.getElementById("navLinks");
+      if (navToggle && navLinks) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          const isLight = document.body.classList.toggle("light");
+          themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+        });
+      }
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const email = "patelnihar413@gmail.com";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              copyBtn.textContent = "Email Copied!";
+              setTimeout(function () {
+                copyBtn.textContent = "Copy Email";
+              }, 2000);
+            });
+          } else {
+            window.location.href = "mailto:" + email;
+          }
+        });
+      }
+
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const skillCards = document.querySelectorAll(".skill-card");
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (item) {
+            item.classList.remove("active");
+          });
+          btn.classList.add("active");
+          skillCards.forEach(function (card) {
+            const cat = card.getAttribute("data-category");
+            if (target === "all" || cat === target) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
